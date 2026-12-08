@@ -1,0 +1,85 @@
+<view class="pad" wx:if="{{trip}}">
+  <trip-bar trip="{{trip}}" bind:change="onTripChange" />
+
+  <view class="h3">预订</view>
+  <view wx:if="{{!books.length}}" class="hint">还没有预订。去程、住宿、返程可以记在这里。</view>
+  <view class="card" wx:for="{{books}}" wx:key="id">
+    <view class="top">
+      <input
+        class="grow field bare"
+        value="{{item.type}}"
+        data-id="{{item.id}}"
+        data-field="type"
+        placeholder="类型"
+        placeholder-class="ph"
+        bindblur="onBookText"
+      />
+      <view class="x" data-id="{{item.id}}" catchtap="onDeleteBook">×</view>
+    </view>
+    <input
+      class="field bare"
+      value="{{item.info}}"
+      data-id="{{item.id}}"
+      data-field="info"
+      placeholder="车次 / 航班 / 酒店"
+      placeholder-class="ph"
+      bindblur="onBookText"
+    />
+    <picker mode="date" data-id="{{item.id}}" bindchange="onBookDate">
+      <view class="picker {{item.date ? '' : 'muted'}}">{{item.date || '日期'}}</view>
+    </picker>
+    <picker
+      mode="selector"
+      range="{{statusOptions}}"
+      value="{{item.statusIndex}}"
+      data-id="{{item.id}}"
+      bindchange="onBookStatus"
+    >
+      <view class="picker status {{item.statusClass}}">{{item.statusLabel}}</view>
+    </picker>
+  </view>
+  <view class="add" bindtap="onAddBook">+ 预订</view>
+
+  <view class="h3">日程</view>
+  <view wx:if="{{!plans.length}}" class="hint">还没有日程。</view>
+  <view class="card" wx:for="{{plans}}" wx:key="id">
+    <view class="top">
+      <picker mode="date" data-id="{{item.id}}" bindchange="onPlanDate">
+        <view class="picker bare {{item.date ? '' : 'muted'}}">{{item.date || '日期'}}</view>
+      </picker>
+      <picker mode="time" data-id="{{item.id}}" bindchange="onPlanTime">
+        <view class="picker bare {{item.time ? '' : 'muted'}}">{{item.time || '时间'}}</view>
+      </picker>
+      <view class="x" data-id="{{item.id}}" catchtap="onDeletePlan">×</view>
+    </view>
+    <input
+      class="field bare"
+      value="{{item.what}}"
+      data-id="{{item.id}}"
+      data-field="what"
+      placeholder="安排"
+      placeholder-class="ph"
+      bindblur="onPlanText"
+    />
+    <input
+      class="field bare"
+      value="{{item.where}}"
+      data-id="{{item.id}}"
+      data-field="where"
+      placeholder="选想去 / 自己填"
+      placeholder-class="ph"
+      bindblur="onPlanText"
+    />
+    <view wx:if="{{item.linked}}" class="pin">📍 连着想去</view>
+    <picker
+      wx:if="{{spotNames.length}}"
+      mode="selector"
+      range="{{spotNames}}"
+      data-id="{{item.id}}"
+      bindchange="onPickSpot"
+    >
+      <view class="add inline">从想去选</view>
+    </picker>
+  </view>
+  <view class="add" bindtap="onAddPlan">+ 日程</view>
+</view>

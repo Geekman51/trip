@@ -1,0 +1,13 @@
+<view class="pad" wx:if="{{ready}}">
+  <trip-bar trip="{{trip}}" bind:change="onTripChange" />
+  <view class="hint">集合时间、紧急联系人、碎碎念，都写这儿。离开这一页会自己存上。</view>
+  <textarea
+    class="memo"
+    value="{{memo}}"
+    placeholder="集合时间、紧急联系人、碎碎念…"
+    placeholder-class="ph"
+    maxlength="8000"
+    bindinput="onMemo"
+    bindblur="flush"
+  />
+</view>

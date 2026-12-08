@@ -1,0 +1,67 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/pack/pack",
+    "pages/plan/plan",
+    "pages/spot/spot",
+    "pages/cost/cost",
+    "pages/memo/memo"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#fffdf8",
+    "navigationBarTitleText": "旅行共享文档",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fffdf8",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "position": "top",
+    "color": "#9a9a9a",
+    "selectedColor": "#2b2b2b",
+    "backgroundColor": "#fff3cc",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/pack/pack",
+        "text": "清单",
+        "iconPath": "assets/tab/pack.png",
+        "selectedIconPath": "assets/tab/pack-on.png"
+      },
+      {
+        "pagePath": "pages/plan/plan",
+        "text": "行程",
+        "iconPath": "assets/tab/plan.png",
+        "selectedIconPath": "assets/tab/plan-on.png"
+      },
+      {
+        "pagePath": "pages/spot/spot",
+        "text": "想去",
+        "iconPath": "assets/tab/spot.png",
+        "selectedIconPath": "assets/tab/spot-on.png"
+      },
+      {
+        "pagePath": "pages/cost/cost",
+        "text": "账本",
+        "iconPath": "assets/tab/cost.png",
+        "selectedIconPath": "assets/tab/cost-on.png"
+      },
+      {
+        "pagePath": "pages/memo/memo",
+        "text": "随手记",
+        "iconPath": "assets/tab/memo.png",
+        "selectedIconPath": "assets/tab/memo-on.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用来把想去的地点标在地图上"
+    }
+  },
+  "requiredPrivateInfos": ["chooseLocation"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "trip-bar": "/components/trip-bar/trip-bar"
+  }
+}

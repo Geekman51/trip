@@ -1,0 +1,98 @@
+<view class="tb" wx:if="{{trip}}">
+  <view class="title-row">
+    <view class="dot"></view>
+    <input
+      class="title"
+      value="{{meta.title}}"
+      placeholder="行程名"
+      placeholder-class="ph"
+      data-field="title"
+      bindblur="onMeta"
+      confirm-type="done"
+    />
+  </view>
+  <view class="sub">
+    <input
+      class="sub-input"
+      value="{{meta.place}}"
+      placeholder="目的地"
+      placeholder-class="ph"
+      data-field="place"
+      bindblur="onMeta"
+    />
+    <input
+      class="sub-input"
+      value="{{meta.date}}"
+      placeholder="日期"
+      placeholder-class="ph"
+      data-field="date"
+      bindblur="onMeta"
+    />
+  </view>
+  <view class="tools">
+    <view class="sync" hover-class="pressed" bindtap="onSync">● 本机</view>
+    <view class="tb-btn" hover-class="pressed" bindtap="onHome">首页</view>
+    <view class="tb-btn primary" hover-class="pressed" bindtap="onInvite">邀请</view>
+  </view>
+  <scroll-view class="mems" scroll-x enable-flex>
+    <view
+      class="chip"
+      wx:for="{{members}}"
+      wx:key="id"
+      style="background:{{item.color}}"
+      data-id="{{item.id}}"
+      hover-class="pressed"
+      bindtap="onChip"
+    >
+      <text class="av">{{item.initial}}</text>
+      <text class="chip-name">{{item.name}}</text>
+      <text wx:if="{{item.isMe}}" class="me">我</text>
+    </view>
+    <view class="chip add" hover-class="pressed" bindtap="onAdd">+ 加人</view>
+  </scroll-view>
+</view>
+
+<view class="mask" wx:if="{{inviteOpen}}" catchtap="closeInvite">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-h">邀请朋友</view>
+    <view class="invlabel">邀请码</view>
+    <view class="invcode">{{codeText}}</view>
+    <view class="sheet-actions">
+      <view class="tb-btn primary" hover-class="pressed" bindtap="copyCode">复制邀请码</view>
+      <view class="tb-btn" hover-class="pressed" bindtap="copyAll">复制邀请文字</view>
+    </view>
+    <view class="sheet-note">朋友打开小程序首页，输入邀请码就能加入。这一版先各自存在自己手机上。</view>
+    <view class="tb-btn" hover-class="pressed" bindtap="closeInvite">关闭</view>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{editorOpen}}" catchtap="closeEditor">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-h">{{editorNew ? '加一个人' : '改名字'}}</view>
+    <input
+      class="editor-name"
+      value="{{editorName}}"
+      placeholder="{{editorPlaceholder}}"
+      placeholder-class="ph"
+      maxlength="24"
+      focus="{{editorOpen}}"
+      bindinput="onEditorName"
+      confirm-type="done"
+      bindconfirm="onEditorSave"
+    />
+    <view class="check" hover-class="pressed" bindtap="onToggleMe">
+      <view class="tick {{editorIsMe ? 'on' : ''}}"></view>
+      <text>这是我</text>
+    </view>
+    <view class="sheet-actions">
+      <view
+        wx:if="{{!editorNew && canDelete}}"
+        class="danger"
+        hover-class="pressed"
+        bindtap="onDeleteMember"
+      >删除此人</view>
+      <view class="spacer"></view>
+      <view class="tb-btn primary" hover-class="pressed" bindtap="onEditorSave">{{editorNew ? '加入' : '保存'}}</view>
+    </view>
+  </view>
+</view>

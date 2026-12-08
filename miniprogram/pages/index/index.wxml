@@ -1,0 +1,48 @@
+<view class="land">
+  <view class="brand">
+    <text class="plane">✈</text>
+    <text class="h1">旅行共享文档</text>
+  </view>
+  <view class="lsub">愿所有 J 人和 P 人，都能一起规划一次旅行～</view>
+  <view class="lsub2">免注册，拉上搭子就能开写。</view>
+
+  <view class="btn primary block lnew" hover-class="pressed" bindtap="onCreate">新建行程</view>
+
+  <view class="lform">
+    <input
+      class="linput"
+      value="{{codeInput}}"
+      placeholder="输入邀请码，如 ABCD-EFGH"
+      placeholder-class="ph"
+      maxlength="80"
+      confirm-type="done"
+      bindinput="onCode"
+      bindconfirm="onEnter"
+    />
+    <view class="btn" hover-class="pressed" bindtap="onEnter">进入</view>
+  </view>
+  <view class="err">{{err}}</view>
+  <view class="hint codehint">邀请码 8 位，不含 I、L、O、0、1。改动先记在这台手机上，云同步还没接。</view>
+
+  <view wx:if="{{recent.length}}" class="recent">
+    <view class="h3">最近打开</view>
+    <view
+      class="card recent-row"
+      wx:for="{{recent}}"
+      wx:key="code"
+      data-code="{{item.code}}"
+      hover-class="pressed"
+      bindtap="onOpen"
+    >
+      <view class="grow">
+        <view class="rt">{{item.title}}</view>
+        <view class="rc">{{item.codeText}}</view>
+      </view>
+      <view
+        class="x"
+        data-code="{{item.code}}"
+        catchtap="onRemove"
+      >×</view>
+    </view>
+  </view>
+</view>

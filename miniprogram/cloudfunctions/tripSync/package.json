@@ -1,0 +1,8 @@
+{
+  "name": "tripSync",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Stub cloud function for trip sync. No secrets.",
+  "main": "index.js",
+  "dependencies": {}
+}
