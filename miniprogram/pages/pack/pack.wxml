@@ -1,0 +1,64 @@
+<view class="pad" wx:if="{{trip}}">
+  <trip-bar trip="{{trip}}" bind:change="onTripChange" />
+  <view class="hint">点格子轮着填。个人看自己那一格，共用看谁来带。</view>
+  <view class="stat">{{packed}} / {{total}} 有着落</view>
+
+  <block wx:for="{{categories}}" wx:key="id" wx:for-item="cat">
+    <view class="cat">
+      <input
+        class="cat-name"
+        value="{{cat.name}}"
+        data-id="{{cat.id}}"
+        placeholder="分类"
+        placeholder-class="ph"
+        bindblur="onCatName"
+      />
+      <view
+        class="mode {{cat.mode}}"
+        data-id="{{cat.id}}"
+        hover-class="pressed"
+        bindtap="onCatMode"
+      >{{cat.modeLabel}}</view>
+      <view class="x" data-id="{{cat.id}}" data-name="{{cat.name}}" catchtap="onDeleteCat">×</view>
+    </view>
+    <view class="card item" wx:for="{{cat.items}}" wx:for-item="item" wx:key="id">
+      <view class="item-top">
+        <input
+          class="item-name grow"
+          value="{{item.name}}"
+          data-id="{{item.id}}"
+          placeholder="物品"
+          placeholder-class="ph"
+          bindblur="onItemName"
+        />
+        <view wx:if="{{item.cash}}" class="mode cash">¥/人</view>
+        <view
+          wx:else
+          class="mode {{item.mode}}"
+          data-id="{{item.id}}"
+          hover-class="pressed"
+          bindtap="onToggleMode"
+        >{{item.modeLabel}}</view>
+        <view class="x" data-id="{{item.id}}" data-name="{{item.name}}" catchtap="onDeleteItem">×</view>
+      </view>
+      <view class="cells">
+        <view
+          wx:for="{{item.cells}}"
+          wx:for-item="cell"
+          wx:key="memberId"
+          class="cell {{cell.tone}} {{cell.isMe ? 'me' : ''}}"
+          data-item-id="{{item.id}}"
+          data-member-id="{{cell.memberId}}"
+          hover-class="pressed"
+          bindtap="onCycle"
+        >
+          <text class="av" style="background:{{cell.color}}">{{cell.initial}}</text>
+          <text class="cell-name">{{cell.memberName}}</text>
+          <text class="cell-val">{{cell.value || '+'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="add" data-id="{{cat.id}}" bindtap="onAddItem">+ 物品</view>
+  </block>
+  <view class="add" bindtap="onAddCat">+ 分类</view>
+</view>

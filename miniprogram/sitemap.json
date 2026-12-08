@@ -1,0 +1,9 @@
+{
+  "desc": "私人旅行文档，不开放微信索引。说明见 https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

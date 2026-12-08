@@ -1,0 +1,106 @@
+<view class="pad" wx:if="{{trip}}">
+  <trip-bar trip="{{trip}}" bind:change="onTripChange" />
+
+  <view wx:if="{{!spots.length}}" class="hint">还没有想去的地方。吃的、玩的、想拍的，先丢上来。</view>
+  <view class="card" wx:for="{{spots}}" wx:key="id">
+    <view class="top">
+      <view
+        class="vote {{item.voted ? 'on' : ''}}"
+        data-id="{{item.id}}"
+        hover-class="pressed"
+        bindtap="onVote"
+      >{{item.voted ? '♥' : '♡'}} {{item.voteCount}}</view>
+      <view class="voters">
+        <text
+          wx:for="{{item.voters}}"
+          wx:for-item="voter"
+          wx:key="id"
+          class="voter"
+        >{{voter.name}}</text>
+      </view>
+      <view class="x" data-id="{{item.id}}" catchtap="onDelete">×</view>
+    </view>
+    <input
+      class="name"
+      value="{{item.name}}"
+      data-id="{{item.id}}"
+      data-field="name"
+      placeholder="地点"
+      placeholder-class="ph"
+      bindblur="onText"
+    />
+    <view class="line">
+      <picker mode="selector" range="{{kindOptions}}" value="{{item.kindIndex}}" data-id="{{item.id}}" bindchange="onKind">
+        <view class="tag">{{item.kind || '类型'}}</view>
+      </picker>
+      <input
+        class="area grow"
+        value="{{item.area}}"
+        data-id="{{item.id}}"
+        data-field="area"
+        placeholder="省 · 市 · 区"
+        placeholder-class="ph"
+        bindblur="onText"
+      />
+    </view>
+    <input
+      class="field bare"
+      value="{{item.note}}"
+      data-id="{{item.id}}"
+      data-field="note"
+      placeholder="备注"
+      placeholder-class="ph"
+      bindblur="onText"
+    />
+    <input
+      class="field bare"
+      value="{{item.link}}"
+      data-id="{{item.id}}"
+      data-field="link"
+      placeholder="地图 / 小红书链接"
+      placeholder-class="ph"
+      bindblur="onText"
+    />
+    <view class="ops">
+      <view class="op" data-id="{{item.id}}" hover-class="pressed" bindtap="onPin">{{item.pinned ? '重新标点' : '标在地图上'}}</view>
+      <view wx:if="{{item.pinned}}" class="op" data-id="{{item.id}}" hover-class="pressed" bindtap="onUnpin">清除标点</view>
+      <view class="op" data-id="{{item.id}}" hover-class="pressed" bindtap="onSchedule">排进日程</view>
+      <view wx:if="{{item.link}}" class="op" data-link="{{item.link}}" hover-class="pressed" bindtap="onCopyLink">复制链接</view>
+    </view>
+  </view>
+  <view class="add" bindtap="onAdd">+ 地点</view>
+
+  <view class="h3">地图</view>
+  <view class="card mapcard">
+    <map
+      id="spotMap"
+      class="map"
+      latitude="{{mapLat}}"
+      longitude="{{mapLng}}"
+      scale="{{mapScale}}"
+      markers="{{markers}}"
+      show-location="{{false}}"
+      enable-scroll
+      enable-zoom
+      bindmarkertap="onMarker"
+    ></map>
+    <view class="mapnote">{{mapNote}}</view>
+    <view class="mapnote">这里用的是微信自带的 map，先把点标出来。要做地点联想，得另外申请高德「微信小程序」Key，和网页版的 Web端(JS API) Key 不是同一个，而且不要写进仓库。</view>
+  </view>
+
+  <view class="h3">避雷</view>
+  <view wx:if="{{!tips.length}}" class="hint">还没有避雷。</view>
+  <view class="card tip" wx:for="{{tips}}" wx:key="id">
+    <input
+      class="grow"
+      value="{{item.text}}"
+      data-id="{{item.id}}"
+      placeholder="别去 / 别点"
+      placeholder-class="ph"
+      bindblur="onTip"
+    />
+    <text class="who">{{item.who}}</text>
+    <view class="x" data-id="{{item.id}}" catchtap="onDeleteTip">×</view>
+  </view>
+  <view class="add" bindtap="onAddTip">+ 避雷</view>
+</view>

@@ -1,0 +1,15 @@
+.ph { color: #b0a89e; }
+
+.memo {
+  display: block;
+  width: auto;
+  min-height: 56vh;
+  margin: 0 24rpx 24rpx;
+  padding: 24rpx;
+  background: #fff;
+  border: 4rpx solid #2b2b2b;
+  border-radius: 18rpx 28rpx 16rpx 26rpx;
+  box-shadow: 6rpx 8rpx 0 #2b2b2b;
+  line-height: 1.8;
+  font-size: 28rpx;
+}

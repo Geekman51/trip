@@ -1,0 +1,33 @@
+.ph { color: #b0a89e; }
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.bare {
+  border-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.field.bare {
+  border-bottom: 2rpx solid #ece7df;
+}
+
+.status.st-ok { color: #0b5d18; font-weight: 800; }
+.status.st-paid { color: #1a5fad; font-weight: 800; }
+.status.st-x { color: #999; text-decoration: line-through; }
+.status.st-none { color: #9a9a9a; }
+
+.pin {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #1a8a4a;
+  font-weight: 700;
+}
+
+.add.inline {
+  margin: 8rpx 0 0;
+}

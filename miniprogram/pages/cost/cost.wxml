@@ -1,0 +1,69 @@
+<view class="pad" wx:if="{{trip}}">
+  <trip-bar trip="{{trip}}" bind:change="onTripChange" />
+
+  <view class="sum" wx:if="{{summary.show}}">
+    <view class="sum-total">
+      <text class="sum-label">总计</text>
+      <text class="sum-num">{{summary.total}}</text>
+    </view>
+    <view class="sum-people">
+      <view class="person {{item.isMe ? 'me' : ''}}" wx:for="{{summary.people}}" wx:key="id" style="background:{{item.color}}">
+        <text class="pname">{{item.name}}</text>
+        <text class="owe">应付 {{item.owe}}</text>
+        <text class="net {{item.pos ? 'pos' : 'neg'}}">{{item.net}}</text>
+      </view>
+    </view>
+    <view class="transfer" wx:for="{{summary.transfers}}" wx:key="text">{{item.text}}</view>
+    <view wx:if="{{summary.missingPayer}}" class="hint inside">有的账还没选谁付，先记着应付。</view>
+  </view>
+  <view wx:else class="hint">还没有账。吃的、票、房费，记一笔就能分。</view>
+
+  <view class="card" wx:for="{{rows}}" wx:key="id">
+    <view class="top">
+      <input
+        class="grow"
+        value="{{item.what}}"
+        data-id="{{item.id}}"
+        data-field="what"
+        placeholder="项目"
+        placeholder-class="ph"
+        bindblur="onText"
+      />
+      <view class="x" data-id="{{item.id}}" catchtap="onDelete">×</view>
+    </view>
+    <input
+      class="amt"
+      value="{{item.amt}}"
+      data-id="{{item.id}}"
+      data-field="amt"
+      type="digit"
+      placeholder="金额"
+      placeholder-class="ph"
+      bindblur="onText"
+    />
+    <picker mode="selector" range="{{payerNames}}" value="{{item.payerIndex}}" data-id="{{item.id}}" bindchange="onPayer">
+      <view class="picker {{item.payerId ? '' : 'muted'}}">{{item.payerLabel}}</view>
+    </picker>
+    <view class="parts" data-id="{{item.id}}" hover-class="pressed" bindtap="onOpenParts">参与 · {{item.partsLabel}}</view>
+  </view>
+  <view class="add" bindtap="onAdd">+ 一笔</view>
+
+  <view class="mask" wx:if="{{partsFor}}" catchtap="closeParts">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-h">谁参与</view>
+      <view class="hint inside">全勾上就是全员。以后新加的人也会算进去。</view>
+      <view
+        class="check"
+        wx:for="{{partChoices}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        hover-class="pressed"
+        bindtap="onTogglePart"
+      >
+        <view class="tick {{item.on ? 'on' : ''}}"></view>
+        <text>{{item.name}}</text>
+      </view>
+      <view class="btn primary" hover-class="pressed" bindtap="closeParts">完成</view>
+    </view>
+  </view>
+</view>
